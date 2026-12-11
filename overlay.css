@@ -1,0 +1,243 @@
+/**
+ * DoomShield — Frosted-Glass Spoiler Shield & Official Update Badge Styles
+ *
+ * Strictly namespaced under `.doomshield-*` and sized in `px` so host page
+ * typography resets (e.g. YouTube's `html { font-size: 10px }`) never distort UI.
+ */
+
+.doomshield-positioned {
+  position: relative !important;
+}
+
+.doomshield-blocked {
+  min-height: 140px !important;
+  overflow: hidden !important;
+}
+
+[data-doomshield-platform="youtube"].doomshield-blocked,
+[data-doomshield-platform="instagram"].doomshield-blocked {
+  min-height: 180px !important;
+}
+
+.doomshield-blocked > :not(.doomshield-overlay):not(.doomshield-official-badge) {
+  filter: blur(26px) saturate(0.15) brightness(0.4) !important;
+  opacity: 0.1 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.doomshield-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2147483640 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(52, 211, 153, 0.36) !important;
+  background: rgba(10, 14, 20, 0.88) !important;
+  backdrop-filter: blur(18px) saturate(0.65) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(0.65) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: #f1f5f9 !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+  container-type: inline-size;
+  pointer-events: auto !important;
+}
+
+.doomshield-overlay * {
+  box-sizing: border-box !important;
+  font-family: inherit !important;
+}
+
+.doomshield-overlay-header {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  max-width: 100% !important;
+}
+
+.doomshield-shield-icon {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+  color: #34d399 !important;
+}
+
+.doomshield-badge {
+  display: inline-block !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #6ee7b7 !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+  border-radius: 999px !important;
+  padding: 2px 9px !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.doomshield-quote {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 340px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #e2e8f0 !important;
+  line-height: 1.38 !important;
+}
+
+.doomshield-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin-top: 2px !important;
+}
+
+.doomshield-reason {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #fde68a !important;
+  background: rgba(245, 158, 11, 0.15) !important;
+  border: 1px solid rgba(251, 191, 36, 0.36) !important;
+  max-width: 260px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.doomshield-reveal-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 28px !important;
+  padding: 5px 12px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(148, 163, 184, 0.42) !important;
+  background: rgba(30, 41, 59, 0.92) !important;
+  color: #f8fafc !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.doomshield-reveal-btn:hover {
+  background: rgba(51, 65, 85, 0.98) !important;
+  border-color: rgba(203, 213, 225, 0.72) !important;
+}
+
+.doomshield-reveal-btn:focus-visible {
+  outline: 2px solid #34d399 !important;
+  outline-offset: 2px !important;
+}
+
+/* Official Update Pill */
+.doomshield-official-badge {
+  position: absolute !important;
+  top: 8px !important;
+  right: 44px !important;
+  z-index: 2147483635 !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(52, 211, 153, 0.48) !important;
+  background: rgba(6, 78, 59, 0.9) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  color: #ecfdf5 !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.01em !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-doomshield-platform="youtube"] > .doomshield-official-badge {
+  top: 8px !important;
+  left: 8px !important;
+  right: auto !important;
+}
+
+@container (max-width: 260px) {
+  .doomshield-overlay {
+    padding: 10px 10px !important;
+    gap: 5px !important;
+  }
+
+  .doomshield-quote {
+    display: none !important;
+  }
+
+  .doomshield-badge {
+    font-size: 9px !important;
+    padding: 2px 7px !important;
+  }
+
+  .doomshield-reason {
+    font-size: 10px !important;
+    max-width: 180px !important;
+  }
+
+  .doomshield-reveal-btn {
+    font-size: 11px !important;
+    padding: 4px 10px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doomshield-reveal-btn {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .doomshield-overlay {
+    background: Canvas !important;
+    color: CanvasText !important;
+    border: 2px solid CanvasText !important;
+  }
+
+  .doomshield-badge,
+  .doomshield-reason,
+  .doomshield-official-badge {
+    background: Canvas !important;
+    color: CanvasText !important;
+    border: 1px solid CanvasText !important;
+  }
+
+  .doomshield-reveal-btn {
+    background: ButtonFace !important;
+    color: ButtonText !important;
+    border: 1px solid ButtonText !important;
+  }
+}

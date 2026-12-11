@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>DoomShield — Smart Spoiler &amp; Leak Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>DoomShield</h1>
+        <p id="shield-status-text" class="status-pill status-active">Protection Active</p>
+      </div>
+    </div>
+
+    <div class="master-toggle-wrap">
+      <label for="master-toggle" class="visually-hidden">Master Spoiler Shield</label>
+      <input
+        type="checkbox"
+        role="switch"
+        id="master-toggle"
+        class="toggle-input toggle-master"
+        checked
+      >
+    </div>
+  </header>
+
+  <main id="main-controls" class="app-main">
+    <section class="stats-card" aria-labelledby="stats-heading">
+      <div class="stats-copy">
+        <h2 id="stats-heading" class="stats-label">Spoilers Blocked</h2>
+        <p class="stats-value-wrap">
+          <span id="blocked-count" class="stats-value">0</span>
+        </p>
+      </div>
+      <a
+        id="share-x-link"
+        class="share-btn"
+        href="https://x.com/intent/tweet?text=I%27m%20blocking%20Avengers%3A%20Doomsday%20spoilers%20with%20DoomShield!"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="x-icon">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>Share on X</span>
+      </a>
+    </section>
+
+    <section class="panel" aria-labelledby="smart-filters-heading">
+      <h2 id="smart-filters-heading" class="panel-title">Smart Protection</h2>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <label for="allow-official-toggle" class="setting-label">Allow Official Trailers &amp; News</label>
+          <p id="allow-official-desc" class="setting-desc">
+            Shows official Marvel trailers &amp; ticket drops while blocking leaks &amp; plot spoilers
+          </p>
+        </div>
+        <input
+          type="checkbox"
+          role="switch"
+          id="allow-official-toggle"
+          class="toggle-input"
+          aria-describedby="allow-official-desc"
+          checked
+        >
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <label for="strict-mode-toggle" class="setting-label">Strict Mode (Hide Reaction Posts)</label>
+          <p id="strict-mode-desc" class="setting-desc">
+            Blocks reaction posts &amp; all non-official character/show mentions across text, photos &amp; videos
+          </p>
+        </div>
+        <input
+          type="checkbox"
+          role="switch"
+          id="strict-mode-toggle"
+          class="toggle-input"
+          aria-describedby="strict-mode-desc"
+          checked
+        >
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="packs-heading">
+      <h2 id="packs-heading" class="panel-title">Movie &amp; Series Shields</h2>
+      <div id="preset-packs-list" class="packs-list"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="custom-heading">
+      <h2 id="custom-heading" class="panel-title">Custom Watchlist</h2>
+      <form id="custom-tag-form" class="custom-form">
+        <label for="custom-tag-input" class="custom-label">Add Any Show / Movie</label>
+        <p id="custom-tag-hint" class="setting-desc">
+          Block leaks &amp; endings for upcoming releases (press Enter or Add).
+        </p>
+        <div class="custom-input-row">
+          <input
+            type="text"
+            id="custom-tag-input"
+            name="customTag"
+            class="custom-input"
+            placeholder="e.g. Dune Messiah, GTA 6"
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="done"
+            maxlength="60"
+            aria-describedby="custom-tag-hint"
+          >
+          <button type="submit" class="add-btn">Add</button>
+        </div>
+      </form>
+      <ul id="custom-tag-list" class="tag-list" aria-label="Custom protected titles"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      <strong>Mobile browser?</strong> Use <strong>Safari</strong> on iOS or
+      <strong>Firefox &amp; Edge</strong> on Android to stay shielded on mobile feeds.
+    </p>
+  </footer>
+
+  <p id="popup-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <script src="packs.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
