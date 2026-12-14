@@ -1,8 +1,37 @@
-# DoomShield — Smart Spoiler & Leak Blocker
+# DoomShield — Violentmonkey Userscript (Firefox) & Extension Fork
 
-Zero-setup, cross-browser **Manifest V3** extension built with plain Vanilla JavaScript, HTML, and CSS (no bundlers, no build steps, no API keys, and zero remote servers).
+> **Fork of [hemant-rgb/doomshield](https://github.com/hemant-rgb/doomshield)** — all original spoiler classification logic, keyword packs, DOM scanners, and UI design were created by [**hemant-rgb**](https://github.com/hemant-rgb).
+>
+> This fork packages DoomShield as a **self-contained Violentmonkey userscript** ([`doomshield.user.js`](doomshield.user.js)) so Firefox Desktop & Android users can install it permanently in one click without needing AMO signing or temporary add-on reloads.
 
 DoomShield protects your feeds across **X (Twitter)**, **Reddit**, **YouTube (including Shorts)**, and **Instagram (including Reels & Explore)** across text posts, images, carousels, and long or short videos — while letting safe official updates (official trailers, ticket drops, and studio accounts) pass through.
+
+---
+
+## Quick Install — Violentmonkey (Firefox Desktop & Android)
+
+1. Install [**Violentmonkey**](https://addons.mozilla.org/firefox/addon/violentmonkey/) in Firefox.
+2. Click the direct install link below — Violentmonkey will detect the `.user.js` file and prompt you to install:
+
+   👉 **[Install DoomShield Userscript (`doomshield.user.js`)](https://raw.githubusercontent.com/FrodoCompacto/doomshield/main/doomshield.user.js)**
+
+3. Confirm installation in Violentmonkey and refresh any open tabs of **X**, **Reddit**, **YouTube**, or **Instagram**.
+
+> Updates are checked automatically via `@updateURL` / `@downloadURL` pointing to this repository.
+
+### Opening Settings in Violentmonkey
+- Click the **Violentmonkey** icon in the Firefox toolbar → **⚙️ Open DoomShield Settings** (or **🛡️ Shield: ON / OFF** to pause/resume quickly).
+- You can also click the **⚙** button next to **Reveal Anyway** on any blocked post overlay.
+
+---
+
+## What Changed in the Violentmonkey Port
+
+[`doomshield.user.js`](doomshield.user.js) bundles all original files (`packs.js`, `classifier.js`, `content.js`, `overlay.css`, and the popup UI) into a single zero-dependency userscript:
+
+- **Persistent Storage & Cross-Tab Sync**: Replaces `chrome.storage.local` / `browser.storage.local` with `GM_getValue`, `GM_setValue`, and `GM_addValueChangeListener`.
+- **In-Page Settings Modal (Shadow DOM)**: Ports `popup.html` / `popup.css` / `popup.js` into an isolated Shadow DOM modal accessible from the Violentmonkey toolbar menu or blocked card overlays, preventing host-site CSS leaks and keyboard shortcut conflicts.
+- **Firefox CSP & Trusted Types Safe**: Uses `@inject-into content`, `GM_addStyle`, and pure DOM APIs (zero `innerHTML` or `eval`).
 
 ---
 
@@ -20,14 +49,14 @@ DoomShield protects your feeds across **X (Twitter)**, **Reddit**, **YouTube (in
   - **Avengers: Doomsday** (enabled by default)
   - **Stranger Things (Finale)** (toggleable)
   - **Live Cricket & Match Scores** (toggleable)
-  - **Custom Watchlist**: Add any upcoming movie, show, or keyword directly from the popup.
-- **100% Private & Local**: Runs completely on-device using `storage.local` (`browser.*` / `chrome.*`). No telemetry, no external API calls.
+  - **Custom Watchlist**: Add any upcoming movie, show, or keyword directly from the settings panel.
+- **100% Private & Local**: Runs completely on-device using local Violentmonkey / browser storage. No telemetry, no external API calls.
 
 ---
 
 ## How It Works
 
-Every post card is evaluated synchronously by `classifyPost()` in [`classifier.js`](classifier.js) using rules and keyword packs defined in [`packs.js`](packs.js):
+Every post card is evaluated synchronously by `classifyPost()` using the rules and keyword packs originally defined in [`packs.js`](packs.js) and [`classifier.js`](classifier.js):
 
 1. **Step A — Hard Spoiler Override**:
    - Phrases such as `plot leak`, `camrip`, `theater leak`, `post-credit`, `ending explained`, `dies in`, `battleworld`, `set photo`, or `spoiler` paired with a franchise/character entity (while ignoring `"no spoilers"` / `"spoiler-free"`) are **always blocked**, even if official promo phrases appear.
@@ -39,43 +68,24 @@ Every post card is evaluated synchronously by `classifyPost()` in [`classifier.j
    - **Media Shield**: Blocks non-official image/video cards mentioning primary franchise/character anchors (`strictSoloTags` or 2+ character tags).
    - **Strict Mode**: Blocks non-official primary anchor mentions, 2+ character combinations, or character + reaction spoiler phrases (`crying`, `shocked`, `no way`, `theater`, `jaw dropped`, etc.).
 4. **Step D — Optional On-Device Chrome AI Fallback**:
-   - When Chrome's local `LanguageModel` Prompt API is available and ready, borderline posts (a single character + reaction words when Strict Mode is off) are evaluated asynchronously in the background without stalling scrolling.
+   - On browsers exposing Chrome's local `LanguageModel` Prompt API, borderline posts (a single character + reaction words when Strict Mode is off) are evaluated asynchronously in the background without stalling scrolling.
 
 ### DOM Scanning & Frosted Shield
 
-[`content.js`](content.js) uses a `MutationObserver` and `requestAnimationFrame`-batched queue (`15` cards per frame) to scan dynamically loaded SPA feeds without jank:
-- Applies `.doomshield-blocked` and a `backdrop-filter: blur(18px)` frosted overlay ([`overlay.css`](overlay.css)) without altering scroll height or breaking virtualized feeds.
+The scanner uses a `MutationObserver` and `requestAnimationFrame`-batched queue (`15` cards per frame) to scan dynamically loaded SPA feeds without jank:
+- Applies `.doomshield-blocked` and a `backdrop-filter: blur(18px)` frosted overlay without altering scroll height or breaking virtualized feeds.
 - Marks obscured underlying elements `inert` for keyboard/screen-reader safety while keeping the **Reveal Anyway** button accessible.
 - Increments the live `blockedCount` counter once per unique post signature.
 
 ---
 
-## Setup & Installation
+## Original MV3 Browser Extension (Also Included)
 
-### Chrome, Edge, Brave, Arc, Opera, or Vivaldi
-1. Clone or download this repository and unzip it to a folder (for example, `Downloads/doomshield`).
-   ```bash
-   git clone https://github.com/hemant-rgb/doomshield.git
-   ```
-2. Open your browser's extensions page:
-   - Chrome: `chrome://extensions`
-   - Edge: `edge://extensions`
-   - Brave: `brave://extensions`
-3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the `doomshield` folder.
-5. Refresh any already-open tabs of X, Reddit, YouTube, or Instagram.
+All original extension files remain intact in this repository if you prefer loading DoomShield as a browser extension instead of a userscript (for upstream updates to the extension, check [hemant-rgb/doomshield](https://github.com/hemant-rgb/doomshield)):
 
-### Mozilla Firefox (Desktop & Android)
-[`manifest.json`](manifest.json) includes `browser_specific_settings.gecko` (Firefox 140+) and `gecko_android` (Firefox for Android 142+) with `data_collection_permissions.required: ["none"]`.
-- **Temporary local load (Desktop)**: Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on...** → choose `manifest.json`.
-- **Permanent / Mobile**: Package and sign via Mozilla Add-ons (AMO) for Firefox Desktop and Firefox for Android.
-
-### Apple Safari (macOS & iOS)
-Use Xcode's Web Extension converter to wrap the extension for Safari:
-```bash
-xcrun safari-web-extension-converter /path/to/doomshield
-```
-Then build and enable the extension in Safari Preferences (macOS) or Settings → Safari → Extensions (iOS).
+- **Chrome, Edge, Brave, Arc, Opera, or Vivaldi**: Open `chrome://extensions` (or equivalent) → enable **Developer mode** → **Load unpacked** → select the repository folder.
+- **Firefox (Temporary Add-on)**: Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on...** → choose [`manifest.json`](manifest.json).
+- **Safari (macOS & iOS)**: Run `xcrun safari-web-extension-converter /path/to/doomshield`.
 
 ---
 
@@ -83,20 +93,23 @@ Then build and enable the extension in Safari Preferences (macOS) or Settings �
 
 ```text
 doomshield/
-├── manifest.json   # MV3 config, host matches, & cross-browser Gecko settings
-├── packs.js        # Default settings, spoiler packs, & custom watchlist builder
-├── classifier.js   # Synchronous 3-way classifier + optional LanguageModel check
-├── content.js      # Cross-platform DOM scanner, video guard, & frosted overlay
-├── overlay.css     # Frosted-glass blur overlay & Official Update badge styles
-├── popup.html      # Dark-mode extension popup markup
-├── popup.css       # Popup theme, accessible switches, & layout styles
-├── popup.js        # Popup state sync via storage.local & X share intent
+├── doomshield.user.js  # Standalone Violentmonkey userscript (all-in-one + Shadow DOM settings modal)
+├── manifest.json       # Original MV3 extension config & host matches
+├── packs.js            # Default settings, spoiler packs, & custom watchlist builder
+├── classifier.js       # Synchronous 3-way classifier + optional LanguageModel check
+├── content.js          # Cross-platform DOM scanner, video guard, & frosted overlay
+├── overlay.css         # Frosted-glass blur overlay & Official Update badge styles
+├── popup.html          # Dark-mode extension popup markup
+├── popup.css           # Popup theme, accessible switches, & layout styles
+├── popup.js            # Popup state sync via storage.local & X share intent
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## License
+## Credits & License
 
-MIT
+- **Original project & author**: [DoomShield by hemant-rgb](https://github.com/hemant-rgb/doomshield)
+- **Violentmonkey Firefox port**: [FrodoCompacto/doomshield](https://github.com/FrodoCompacto/doomshield)
+- **License**: MIT
